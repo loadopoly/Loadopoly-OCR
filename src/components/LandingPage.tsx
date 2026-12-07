@@ -235,6 +235,7 @@ export default function LandingPage({ onGetStarted, onSignIn }: LandingPageProps
             <span>GeoGraph OCR by Loadopoly</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-slate-500">
+            <a href="/sveedly.html" className="hover:text-slate-300 transition-colors" aria-label="Open the Sveedly seed supply chain map">Sveedly</a>
             <a href="/privacy-policy.html" className="hover:text-slate-300 transition-colors">Privacy</a>
             <a href="https://github.com/loadopoly/Loadopoly-OCR" className="hover:text-slate-300 transition-colors">GitHub</a>
           </div>
