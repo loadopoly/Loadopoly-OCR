@@ -1,4 +1,17 @@
-# 🚀 GeoGraph Node: v2.20.1 Release Notes
+# 🚀 GeoGraph Node: v2.23.0 Release Notes
+
+## 🌐 v2.23.0 — World Model Dialectic & Vision Channel Grounding (2026-08-20)
+
+- **Vision-Channel Grounding (`src/lib/worldModelGrounding.ts`)**: Models degradation factors (ink fading, archaic typography), novel token ratios, and estimated substrate age to teach the QUIPU Observer the physical noise characteristics of archival documents.
+- **Phase-Adaptive Guidance**: Adapted `lexiconHint()` in `src/services/quipuService.ts` to dynamically respond to QUIPU's 4-phase cognitive state (`receptive_hunger`, `empirical_precedent`, `targeted_epistemic`, `continuous_synthesis`) and retrieval directives.
+- **World Model State Access**: Exported `getWorldModelState()` and `getRetrievalDirective()` for runtime inspection and UI integration.
+
+## 🌐 v2.22.1 — Tri-Repo Closed Loop & Systems Dynamics (2026-08-20)
+
+- **System Dynamics Reference**: Authored `docs/SYSTEM_DYNAMICS.md` defining Loadopoly-OCR's mathematical and operational role as the **Vision Sense Axis** ($\text{axis}=0$).
+- **Observer Learning Hub Integration**: Connected `quipuService.ts` to `quipu-observer` on port 7100 for bidirectional observation feeding (`POST /observe`) and domain lexicon prior retrieval (`GET /guidance`).
+- **PostgREST Database Sync**: Verified full consolidated database schema (v3.3.0) and role grants across `historical_documents_global`, `processing_queue`, `user_avatars`, `bakugo_scans`, and `bakugo_labels`.
+- **Docker Compose Fleet**: Integrated multi-service orchestration with healthchecks for `loadopoly-ocr`, `quipu`, and `bakugo`.
 
 ## ✅ v2.20.1 — Strong Stable State & Fallback Baseline (2026-04-20)
 

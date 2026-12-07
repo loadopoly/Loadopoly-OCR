@@ -1,3 +1,71 @@
+## [Unreleased]
+
+## [v2.26.1] - 2026-10-24
+
+### Changed
+- **GeoGraph moves to machamp.loadopoly.com; www.loadopoly.com is the landing page again.** The landing page's app
+  links (Launch App, Get started, Start Pro trial, the screenshot fallback) point to machamp. `nginx.conf` (the `prod`
+  image) answers for machamp, revalidates `/sw.js` and `index.html` so installed apps update, and adds security headers.
+  The fleet serves both (`loadopoly-www`, `geograph-web` in the fleet's docker-compose).
+
+## [v2.26.0] - 2026-10-11
+
+### Added
+- **Photogrammetric connection (`holon.metrology/1`)**: `src/lib/photoMetrology.ts` (TypeScript port of the umbrella `Metrology/photometrology.py`, parity-checked by `npm run test:metrology` against synced golden vectors) and `src/services/metrologyService.ts` (register a photo by content hash with its EXIF prior, record reference spans, save/use the signed-in user's own local standards with consent, read the fused scale).
+- **Migration `20261010000000_photo_metrology.sql`**: shared `metrology_photos`, `metrology_references` (seeded, linked to the older `graph_nodes` sizing seeds), owner-only `metrology_standards` (consent required), `metrology_observations` (StockOpoly mirrors here; personal-standard rows carry no pixel span, game units refused), views `metrology_photo_scales` and `metrology_exif_error_stats`.
+
+## [v2.25.2] - 2026-10-07
+
+### Added
+- **QUIPU Resilient Outbox (`src/services/quipuService.ts`)**: Durable localStorage outbox queue with exponential backoff and idempotency keys (`X-Quipu-Idempotency`). Ensures observation submissions are never lost during offline or network drops, and prevented from duplicate ingestion upon retry.
+
+## [v2.25.1] - 2026-09-08
+
+### Added
+- **Fleet Marketplace REST Client Fallback (`src/services/gard/shardMarket.ts`)**: Wired `getUserPortfolio()` and `getTokenizedAssets()` to query the GARD Shard Marketplace service (`http://127.0.0.1:8600`) directly via `VITE_MARKETPLACE_URL` before falling back to Supabase.
+
+
+### Added
+- **Epistemic Self-Annealing & Feedback Trigger (`src/services/quipuService.ts`)**: Exports `triggerAnneal()` to initiate on-demand MESH-SLM self-annealing iterations with QUIPU.
+- **Tenant Device Scoping**: Passes `deviceId` in guidance requests to personalize vocabulary directives without data leakage across tenants.
+
+## [v2.24.0] - 2026-08-22
+
+### Added
+- **DuckDB-WASM In-Browser Analytics (`src/lib/duckdbAnalytics.ts`)**: Client-side OLAP engine using `@duckdb/duckdb-wasm` for sub-second analytical queries over Parquet files exported from Bakugo's lakehouse. Provides `queryScanSummary()`, `queryCorpusStats()`, `queryTimeSeriesActivity()`, and `queryCrossCorpusSummary()` — all running entirely in the browser with no server roundtrips.
+- **Parquet Lakehouse Integration**: `loadParquet()` and `loadParquetBuffer()` register remote or in-memory Parquet files as DuckDB tables for instant federated querying across Bakugo scans and Loadopoly-OCR assets.
+- **Docker Compose Updates**: Added `bakugo_parquet` volume for Parquet lakehouse output. `cloudflared-named` now depends on both `loadopoly-ocr` and `bakugo` services for reliable tunnel startup.
+
+### Changed
+- **DOCKER.md**: Added DuckDB Analytics & Parquet Lakehouse architecture documentation with data flow diagram and volume mapping table.
+
+## [v2.23.0] - 2026-08-20
+
+### Added
+- **Vision-Channel World Model Grounding (`src/lib/worldModelGrounding.ts`)**: Defines `WorldModelState`, `RetrievalDirective`, and `VisionGrounding` interfaces, exporting `buildVisionGrounding()` to track document degradation (ink fading, archaic typography) and novel token ratios.
+- **Phase-Adaptive Guidance Ingestion**: `src/services/quipuService.ts` exports `getWorldModelState()` and `getRetrievalDirective()`, and adapts `lexiconHint()` to the Observer's cognitive phase (`receptive_hunger`, `empirical_precedent`, `targeted_epistemic`, `continuous_synthesis`).
+- **Vision Grounding Metadata Feed**: Injects `vision_grounding` metadata into `POST /observe` calls, grounding the QUIPU Observer in optical/historical document realities.
+
+## [v2.22.1] - 2026-08-20
+
+### Added
+- **System Dynamics Documentation** (`docs/SYSTEM_DYNAMICS.md`): Defines Loadopoly-OCR's formal role as the **Vision Sense Axis** ($\text{axis}=0$) in the Tri-Repo Mesh with QUIPU (Observer) and Bakugo (Touch Axis).
+- **Vision-Touch Closed-Loop Learning Link**: Full end-to-end telemetry and guidance ingestion via `src/services/quipuService.ts` (`POST /observe`, `GET /guidance`, `POST /feedback` with $2\times$ weighting).
+- **Docker Compose Topology & Supabase RLS Alignment**: Synchronized environment variables, database grants, and PostgREST connectivity (`historical_documents_global`, `processing_queue`, `bakugo_scans`, `user_avatars`).
+
+## [v2.22.0] - 2026-08-20
+
+### Added
+- **Pixel-space lossy channel** (`src/lib/pixelSpaceChannel.ts`): Fisher / Cramér–Rao floor plus the QUIPU temporal-spatial rhythm (coherence, relational wash, 7-D Weyl centroid, boost in `[0.5, 1.5]`). Boost never invents information; it only scales effective independent-sample count for fusion. `npm run test:channel` covers the formulas.
+- Encode and geography consumers: `compressImage` breathes JPEG/WebP quality from the rhythm (wash keeps more bits); `computeTorusExpansion` / `buildGeographySense` scale the uncertainty torus by `period_factor`.
+- `compressImage` estimates a canvas rhythm when callers omit one, so encode quality is no longer stuck at dummy `boost = 1`. `estimateChannelFromRgba` / `rhythmFromRgba` are the shared helpers.
+- **QUIPU Observer client** (`src/services/quipuService.ts`): completed OCR posts unstructured observations; cached lexicon priors feed Gemini disambiguation. Optional via `VITE_QUIPU_URL`.
+- Docker + Cloudflare Tunnel origin for `https://www.loadopoly.com`. GitHub Pages now publishes `pages-redirect/` only. See [DOCKER.md](./DOCKER.md).
+
+### Changed
+- Marketing site and schema.org URLs point at `https://www.loadopoly.com` (was Vercel).
+- `wrangler.toml` no longer claims `www` while the tunnel is the origin.
+
 ## [v2.21.0] - 2026-05-17
 
 ### Added
